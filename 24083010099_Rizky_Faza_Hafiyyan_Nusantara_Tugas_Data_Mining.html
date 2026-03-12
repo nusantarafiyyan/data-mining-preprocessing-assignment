@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Perangkat & Library</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import numpy as np
+import pandas as pd
+
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.decomposition import PCA
+from sklearn.model_selection import train_test_split
+from sklearn.cluster import KMeans</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Data Quality: Why Preprocess the Data?<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df = pd.DataFrame ({
+    "id" : [1,2,3,3],
+    "age" : [20, None, 999, 22],
+    "city" : ["Jakarta", "jakarta", "Bandung", "JKT"],
+    "income" : ["5_000_000", "6000000", None, "7000000"]
+})
+df.head()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-d4c06465-8cc7-4828-a24b-aec37309f571" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>age</th>
+      <th>city</th>
+      <th>income</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>20.0</td>
+      <td>Jakarta</td>
+      <td>5_000_000</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>NaN</td>
+      <td>jakarta</td>
+      <td>6000000</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>999.0</td>
+      <td>Bandung</td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3</td>
+      <td>22.0</td>
+      <td>JKT</td>
+      <td>7000000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-d4c06465-8cc7-4828-a24b-aec37309f571')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-d4c06465-8cc7-4828-a24b-aec37309f571 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-d4c06465-8cc7-4828-a24b-aec37309f571');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df.info()
+df.isna().sum()
+df.duplicated().sum()
+df["city"].value_counts(dropna=False)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 4 entries, 0 to 3
+Data columns (total 4 columns):
+ #   Column  Non-Null Count  Dtype  
+---  ------  --------------  -----  
+ 0   id      4 non-null      int64  
+ 1   age     3 non-null      float64
+ 2   city    4 non-null      object 
+ 3   income  3 non-null      object 
+dtypes: float64(1), int64(1), object(2)
+memory usage: 260.0+ bytes
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+    <tr>
+      <th>city</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Jakarta</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>jakarta</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>Bandung</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>JKT</th>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> int64</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.1.1</strong></h1><br><br><strong>1. Jelaskan mengapa df.info() penting sebelum prepocessing?</strong><br><br><strong>Jawaban:</strong> df.info() penting digunakan sebelum preprocessing karena memberikan gambaran awal mengenai struktur dataset, seperti tipe data setiap kolom, jumlah data, serta jumlah nilai yang tidak kosong. Informasi ini membantu kita memahami kondisi data dan mengidentifikasi adanya missing values atau kesalahan tipe data. Dengan mengetahui hal tersebut, kita dapat menentukan teknik preprocessing yang tepat, seperti imputasi missing values, konversi tipe data, atau pembersihan data lainnya sebelum melakukan analisis lebih lanjut.<br><br><strong>2. Apa dampak duplikasi record pada analisis dan model?</strong><br><br><strong>Jawaban:</strong> Duplikasi record dapat menyebabkan hasil analisis menjadi tidak akurat karena suatu data atau entitas tercatat lebih dari satu kali. Hal ini dapat membuat distribusi data menjadi bias dan memengaruhi perhitungan statistik seperti rata-rata, frekuensi, maupun proporsi. Selain itu, pada proses pemodelan machine learning, data yang terduplikasi dapat menyebabkan model terlalu menyesuaikan diri dengan pola tertentu sehingga menurunkan kemampuan model dalam melakukan generalisasi terhadap data baru. Oleh karena itu, duplikasi data perlu dideteksi dan ditangani pada tahap preprocessing.<br><br><strong>3. Dari kolom "age", nilai 999 termasuk masalah jenis apa? Bagaimana cara mengatasinya?</strong><br><br><strong>Jawaban:</strong> Nilai 999 pada kolom "age" merupakan nilai outlier atau noisy data yang disebabkan oleh kesalahan saat input data (data entry error). Cara mengatasinya adalah dengan menerapkan aturan validasi data. Misalnya, menentukan rentang umur yang wajar (misalnya 0–120 tahun). Nilai yang berada di luar rentang tersebut dapat diubah menjadi missing value (NaN), kemudian ditangani dengan metode imputasi seperti mean atau median, atau dapat juga dihapus jika dianggap tidak relevan.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># 1. Konversi kolom "income" ke numerik:
+df["income"] = df["income"].astype("string").str.replace("_", "", regex=False)
+df["income"] = pd.to_numeric(df["income"], errors="coerce")
+
+# 2. Normalisasi kolom "city"
+def normalize_city(x):
+    x = str(x).lower().strip()
+
+    if x in ["jakarta", "jkt"]:
+        return "Jakarta"
+    elif x == "bandung":
+        return "Bandung"
+
+    return x.title()
+
+df["city"] = df["city"].apply(normalize_city)
+
+# 3. Tangani missing kolom "income"
+df["age"] = df["age"].replace(999, np.nan)
+
+median_age = df["age"].median()
+df["age"] = df["age"].fillna(median_age)
+
+# 4. Dedup berdasarkan id
+df = df.drop_duplicates(subset="id", keep="last")
+df
+df.info()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">&lt;class 'pandas.core.frame.DataFrame'&gt;
+Index: 3 entries, 0 to 3
+Data columns (total 4 columns):
+ #   Column  Non-Null Count  Dtype  
+---  ------  --------------  -----  
+ 0   id      3 non-null      int64  
+ 1   age     3 non-null      float64
+ 2   city    3 non-null      object 
+ 3   income  3 non-null      Int64  
+dtypes: Int64(1), float64(1), int64(1), object(1)
+memory usage: 123.0+ bytes
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.1.2</strong></h1><br><br><strong>1. Mengapa urutan prepocessing bisa berbeda untuk kasus yang berbeda?</strong><br><br><strong>Jawaban:</strong> Urutan preprocessing dapat berbeda karena setiap dataset memiliki karakteristik dan permasalahan kualitas data yang berbeda. Beberapa dataset mungkin memiliki banyak missing value, sementara yang lain lebih banyak memiliki masalah inkonsistensi format atau duplikasi data. Oleh karena itu, langkah preprocessing perlu disesuaikan dengan kondisi data dan tujuan analisis. Misalnya, pada dataset tertentu kita perlu melakukan konversi tipe data terlebih dahulu sebelum menangani missing value, sedangkan pada kasus lain proses normalisasi atau pembersihan format mungkin harus dilakukan lebih awal agar data dapat dianalisis dengan benar.<br><br><strong>2. Beri contoh langkah “cleaning” yang baru terlihat saat proses “integration”!</strong><br><br><strong>Jawaban:</strong> Salah satu contoh langkah cleaning yang baru terlihat saat proses integration adalah inkonsistensi penulisan data antar sumber. Misalnya pada satu dataset kota ditulis sebagai “Jakarta”, sedangkan pada dataset lain ditulis “JKT” atau “jakarta”. Ketika kedua dataset digabungkan, perbedaan ini dapat menyebabkan data yang sebenarnya sama tidak dapat terhubung dengan benar. Oleh karena itu, diperlukan proses cleaning seperti normalisasi penulisan teks (misalnya mengubah semuanya menjadi format yang sama) agar proses penggabungan data dapat dilakukan dengan akurat.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Data Cleaning</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df_mv = pd.DataFrame ({
+    "age" : [20, np.nan, 30, 25, np.nan],
+    "gender" : ["M", "F", "None", "F", "M"],
+    "score" : [80, 90, np.nan, 70, 85]
+})
+
+df_mv</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-34c7270d-3798-49ed-ba10-3d6d2dc13637" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>age</th>
+      <th>gender</th>
+      <th>score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>20.0</td>
+      <td>M</td>
+      <td>80.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>NaN</td>
+      <td>F</td>
+      <td>90.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>30.0</td>
+      <td>None</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>25.0</td>
+      <td>F</td>
+      <td>70.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>NaN</td>
+      <td>M</td>
+      <td>85.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-34c7270d-3798-49ed-ba10-3d6d2dc13637')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-34c7270d-3798-49ed-ba10-3d6d2dc13637 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-34c7270d-3798-49ed-ba10-3d6d2dc13637');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_1a6a1a5a-2601-4970-acf5-ae7a8a453c8e">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('df_mv')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_1a6a1a5a-2601-4970-acf5-ae7a8a453c8e button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('df_mv');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Latihan tambahan (wajib): demonstrasi data leakage (mini)
+# Buat contoh sederhana split
+train_df, test_df = train_test_split(df_mv, test_size=0.4, random_state=0)
+
+imputer = SimpleImputer(strategy="median")
+train_imputed = imputer.fit_transform(train_df[["age", "score"]])
+test_imputed = imputer.transform(test_df[["age", "score"]])
+train_df, test_df</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>(    age gender  score
+ 1   NaN      F   90.0
+ 3  25.0      F   70.0
+ 4   NaN      M   85.0,
+     age gender  score
+ 2  30.0   None    NaN
+ 0  20.0      M   80.0)</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.2.1</strong></h1><br><br><strong>1. Kapan median lebih cocok daripada mean?</strong><br><br><strong>Jawaban:</strong> Median lebih cocok digunakan ketika data memiliki outlier atau distribusi yang tidak simetris, karena median tidak terlalu dipengaruhi oleh nilai ekstrem. Berbeda dengan mean yang sangat sensitif terhadap nilai yang terlalu besar atau terlalu kecil, median tetap merepresentasikan nilai tengah data secara lebih stabil.<br><br><strong>2. Jelaskan data leakage pada imputasi dengan kata-katamu sendiri!</strong><br><br><strong>Jawaban:</strong> Data leakage pada imputasi terjadi ketika proses pengisian missing value menggunakan informasi dari seluruh dataset, termasuk data test. Hal ini menyebabkan model secara tidak langsung “mengetahui” informasi dari data yang seharusnya digunakan untuk evaluasi. Akibatnya, performa model terlihat lebih baik dari kondisi sebenarnya karena proses training telah terpengaruh oleh data test.<br><br><strong>3. Jika 1 kolom missing 70%, apa opsi 2 kebijakan yang masuk akal?</strong><br><br><strong>Jawaban:</strong> Jika suatu kolom memiliki missing value sebesar 70%, terdapat beberapa kebijakan yang dapat dipertimbangkan. Pertama, kolom tersebut dapat dihapus jika dianggap tidak memberikan informasi yang penting bagi analisis. Kedua, nilai yang hilang dapat diisi menggunakan metode imputasi tertentu seperti mean, median, atau model prediksi, apabila kolom tersebut masih dianggap relevan dan memiliki nilai informasi yang penting.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Praktik 4 Deteksi outlier dengan IQR + clipping
+s = pd.Series([18, 19, 20, 21, 22, 23, 150])
+
+q1, q3 = s.quantile(0.25), s.quantile(0.75)
+iqr = q3 - q1
+lower, upper = q1 - 1.5*iqr, q3 + 1.5*iqr
+
+outliers = s[(s &lt; lower) | (s &gt; upper)]
+s_clipped = s.clip(lower, upper)
+
+lower, upper, outliers.tolist(), s_clipped.tolist()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>(np.float64(15.0), np.float64(27.0), [150], [18, 19, 20, 21, 22, 23, 27])</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df_clean_age = df.copy()
+df_clean_age.loc[(df_clean_age["age"].notna()) &amp; ((df_clean_age["age"] &lt; 0) |
+(df_clean_age["age"] &gt; 120)), "age"] = np.nan
+df_clean_age</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-b0b9ca82-cad7-4aff-9ab3-61bfc97ad78c" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>age</th>
+      <th>city</th>
+      <th>income</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>20.0</td>
+      <td>Jakarta</td>
+      <td>5000000</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>21.0</td>
+      <td>Jakarta</td>
+      <td>6000000</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3</td>
+      <td>22.0</td>
+      <td>Jakarta</td>
+      <td>7000000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-b0b9ca82-cad7-4aff-9ab3-61bfc97ad78c')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-b0b9ca82-cad7-4aff-9ab3-61bfc97ad78c button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-b0b9ca82-cad7-4aff-9ab3-61bfc97ad78c');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_eb5ee60f-1a4d-44b7-8ea6-f525399efdd4">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('df_clean_age')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_eb5ee60f-1a4d-44b7-8ea6-f525399efdd4 button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('df_clean_age');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.2.2</strong></h1><br><br><strong>1. Bedakan outlier "valid" vs "error" dan beri contoh!</strong><br><br><strong>Jawaban:</strong> Outlier valid adalah nilai ekstrem yang masih mungkin terjadi secara nyata dalam data, sedangkan outlier error merupakan nilai yang muncul akibat kesalahan pencatatan atau input data. Contohnya, umur 105 tahun masih dapat dianggap sebagai outlier valid karena masih mungkin terjadi, sedangkan umur 999 tahun merupakan outlier error karena tidak realistis.<br><br><strong>2. Kenapa KMeans/KKN lebih sensitif terhadap outlier dibanding Decision Tree?</strong><br><br><strong>Jawaban:</strong> KMeans dan KNN lebih sensitif terhadap outlier karena kedua algoritma tersebut menggunakan perhitungan jarak antar data. Nilai yang sangat jauh dari distribusi data dapat memengaruhi perhitungan jarak sehingga mengubah hasil clustering atau klasifikasi. Sebaliknya, Decision Tree bekerja dengan membagi data berdasarkan aturan atau threshold pada fitur, sehingga pengaruh nilai ekstrem terhadap struktur model relatif lebih kecil.<br><br><strong>3. Apa resiko jika semua outlier langsung dibuang?</strong><br><br><strong>Jawaban:</strong> Jika semua outlier langsung dibuang, terdapat risiko hilangnya informasi penting dalam data. Beberapa outlier mungkin merupakan kejadian yang benar-benar terjadi dan memiliki nilai analisis yang penting. Menghapus seluruh outlier tanpa analisis terlebih dahulu dapat menyebabkan dataset menjadi bias dan mengurangi representasi kondisi sebenarnya.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>def data_quality_report(df: pd.DataFrame) -&gt; pd.DataFrame:
+ return pd.DataFrame({
+ "dtype": df.dtypes.astype(str),
+ "missing": df.isna().sum(),
+ "missing_pct": (df.isna().mean() * 100).round(2),
+ "n_unique": df.nunique(dropna=True)
+ })
+data_quality_report(df)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-c8cf49f4-3c34-459e-aba7-5f0c0a2ab880" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>dtype</th>
+      <th>missing</th>
+      <th>missing_pct</th>
+      <th>n_unique</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>id</th>
+      <td>int64</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>age</th>
+      <td>float64</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>city</th>
+      <td>object</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>income</th>
+      <td>Int64</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-c8cf49f4-3c34-459e-aba7-5f0c0a2ab880')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-c8cf49f4-3c34-459e-aba7-5f0c0a2ab880 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-c8cf49f4-3c34-459e-aba7-5f0c0a2ab880');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.2.3</strong></h1><br><br><strong>1. Mengapa cleaning harus reproducible?</strong><br><br><strong>Jawaban:</strong> Data cleaning harus bersifat reproducible agar proses pembersihan data dapat dijalankan kembali dengan cara yang sama dan menghasilkan hasil yang konsisten. Dengan proses yang reproducible, langkah-langkah cleaning menjadi lebih transparan, mudah didokumentasikan, dan dapat diverifikasi oleh orang lain. Selain itu, jika dataset diperbarui atau digunakan kembali di masa depan, proses preprocessing dapat diterapkan kembali tanpa harus mengulang dari awal secara manual.<br><br>2.<strong>Sebutkan 3 hal yang perlu diverifikasi setelah cleaning!</strong><br><br><strong>Jawaban:</strong> Setelah proses cleaning dilakukan, terdapat beberapa hal yang perlu diverifikasi untuk memastikan kualitas data sudah lebih baik. Pertama, memeriksa kembali apakah missing value sudah ditangani dengan benar sesuai metode yang dipilih. Kedua, memastikan bahwa tipe data pada setiap kolom sudah sesuai dengan jenis datanya, misalnya numerik atau kategorikal. Ketiga, memeriksa apakah masih terdapat duplikasi atau nilai yang tidak valid, sehingga data yang digunakan untuk analisis sudah lebih konsisten dan akurat.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>a = pd.DataFrame({
+ "customer_id": [1,2,3],
+ "name": ["PT ABC", "CV Maju Jaya", "Toko Sumber Rejeki"]
+})
+b = pd.DataFrame({
+ "cust_code": ["X-10","X-20","X-30"],
+ "name": ["PT. A B C", "CV MAJU JAYA", "Toko Sumber Rejeki "]
+})
+def normalize_name(x: str) -&gt; str:
+ x = str(x).lower().strip()
+ x = x.replace(".", "")
+ x = " ".join(x.split()) # rapikan spasi
+ x = x.replace(" a b c", " abc")
+ return x
+a["name_norm"] = a["name"].map(normalize_name)
+b["name_norm"] = b["name"].map(normalize_name)
+merged = a.merge(b, on="name_norm", how="inner", suffixes=("_a","_b"))
+merged</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-37659f38-5932-4657-8579-242d291110e3" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>customer_id</th>
+      <th>name_a</th>
+      <th>name_norm</th>
+      <th>cust_code</th>
+      <th>name_b</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>PT ABC</td>
+      <td>pt abc</td>
+      <td>X-10</td>
+      <td>PT. A B C</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>CV Maju Jaya</td>
+      <td>cv maju jaya</td>
+      <td>X-20</td>
+      <td>CV MAJU JAYA</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>Toko Sumber Rejeki</td>
+      <td>toko sumber rejeki</td>
+      <td>X-30</td>
+      <td>Toko Sumber Rejeki</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-37659f38-5932-4657-8579-242d291110e3')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-37659f38-5932-4657-8579-242d291110e3 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-37659f38-5932-4657-8579-242d291110e3');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_818894ab-4d52-414c-9deb-010795c6914a">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('merged')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_818894ab-4d52-414c-9deb-010795c6914a button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('merged');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.3.1</strong></h1><br><br><strong>1. Apa kelemahan join berbasis nama?</strong><br><br><strong>Jawaban:</strong> Join berbasis nama memiliki beberapa kelemahan karena penulisan nama sering kali tidak konsisten antar dataset. Perbedaan seperti penggunaan huruf besar dan kecil, singkatan, tanda baca, atau spasi tambahan dapat menyebabkan data yang sebenarnya sama tidak dapat terdeteksi sebagai entitas yang sama. Selain itu, nama juga tidak selalu bersifat unik, sehingga terdapat kemungkinan dua entitas berbeda memiliki nama yang sama. Hal ini dapat menyebabkan kesalahan dalam proses penggabungan data.<br><br><em></em>2. Jika kamu punya kolom alamat dan nomor telepon, bagaimana<br>memanfaatkannya untuk matching?<em></em><br><br><strong>Jawaban:</strong> Kolom alamat dan nomor telepon dapat digunakan sebagai atribut tambahan untuk meningkatkan akurasi proses matching antar data. Proses yang dapat dilakukan adalah dengan melakukan normalisasi terlebih dahulu pada data alamat dan nomor telepon, kemudian menggunakannya sebagai kriteria tambahan dalam proses pencocokan data. Misalnya, data dianggap cocok jika memiliki nama yang sama serta alamat atau nomor telepon yang sesuai. Dengan memanfaatkan beberapa atribut sekaligus, proses identifikasi entitas dapat menjadi lebih akurat dan mengurangi kesalahan dalam penggabungan data.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df_r = pd.DataFrame({
+ "price": [10, 12, 9, 11, 10],
+ "qty": [1, 2, 1, 3, 2],
+})
+df_r["total"] = df_r["price"] * df_r["qty"]
+df_r.corr(numeric_only=True)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-80554975-c131-448b-ade6-00fa41924168" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>price</th>
+      <th>qty</th>
+      <th>total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>price</th>
+      <td>1.000000</td>
+      <td>0.628971</td>
+      <td>0.734164</td>
+    </tr>
+    <tr>
+      <th>qty</th>
+      <td>0.628971</td>
+      <td>1.000000</td>
+      <td>0.988586</td>
+    </tr>
+    <tr>
+      <th>total</th>
+      <td>0.734164</td>
+      <td>0.988586</td>
+      <td>1.000000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-80554975-c131-448b-ade6-00fa41924168')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-80554975-c131-448b-ade6-00fa41924168 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-80554975-c131-448b-ade6-00fa41924168');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.3.2</strong></h1><br><br><em></em>1. Jika total sudah ada, apakah price dan qty harus dihapus? Jelaskan 2<br>kemungkinan kebijakan!<em></em><br><br><strong>Jawaban:</strong> Tidak selalu harus dihapus. Terdapat beberapa kebijakan yang dapat dipertimbangkan tergantung pada tujuan analisis. Kebijakan pertama adalah menghapus kolom total, karena nilai tersebut merupakan hasil turunan dari price dan qty sehingga informasinya sebenarnya sudah terkandung dalam kedua kolom tersebut. Kebijakan kedua adalah mempertahankan kolom total dan menghapus salah satu fitur asal, misalnya price atau qty, jika analisis hanya membutuhkan nilai total transaksi. Pemilihan kebijakan tersebut bergantung pada kebutuhan analisis dan model yang akan digunakan.<br><br><strong>2. Korelasi tinggi selalu berarti salah satu fitur harus dibuang? Mengapa?</strong><br><br><strong>Jawaban:</strong> Korelasi yang tinggi tidak selalu berarti salah satu fitur harus dibuang. Korelasi tinggi hanya menunjukkan bahwa dua fitur memiliki hubungan yang kuat, tetapi masing-masing fitur masih dapat memiliki makna atau informasi yang berbeda dalam konteks analisis. Dalam beberapa kasus, kedua fitur tetap dipertahankan karena dapat membantu interpretasi data atau memberikan informasi tambahan bagi model tertentu. Oleh karena itu, keputusan untuk menghapus fitur tidak hanya berdasarkan nilai korelasi, tetapi juga mempertimbangkan konteks data dan tujuan analisis.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df_d = pd.DataFrame({
+ "invoice": [101, 101, 102],
+ "item": ["A", "A", "B"],
+ "ts": ["2026-01-01", "2026-01-02", "2026-01-01"]
+})
+df_d["ts"] = pd.to_datetime(df_d["ts"])
+df_sorted = df_d.sort_values("ts")
+df_dedup = df_sorted.drop_duplicates(subset=["invoice","item"], keep="last")
+df_dedup</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-0f71d938-3ec3-46ea-b9a4-8d4ba5c22012" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>invoice</th>
+      <th>item</th>
+      <th>ts</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2</th>
+      <td>102</td>
+      <td>B</td>
+      <td>2026-01-01</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>101</td>
+      <td>A</td>
+      <td>2026-01-02</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-0f71d938-3ec3-46ea-b9a4-8d4ba5c22012')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-0f71d938-3ec3-46ea-b9a4-8d4ba5c22012 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-0f71d938-3ec3-46ea-b9a4-8d4ba5c22012');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_646c11a5-eb1f-422c-a221-bcc6497019e5">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('df_dedup')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_646c11a5-eb1f-422c-a221-bcc6497019e5 button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('df_dedup');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.3.3</strong></h1><br><br><strong>1. Mengapa dedup tidak selalu menggunakan seluruh kolom?</strong><br><br><strong>Jawaban:</strong> Dedup tidak selalu menggunakan seluruh kolom karena tidak semua kolom menentukan keunikan suatu data. Dalam banyak kasus, terdapat kolom tertentu yang berfungsi sebagai key atau identitas utama dari suatu record, seperti kombinasi invoice dan item. Jika seluruh kolom digunakan dalam proses deduplikasi, maka perbedaan kecil pada kolom lain seperti waktu atau catatan tambahan dapat menyebabkan data tidak terdeteksi sebagai duplikat. Oleh karena itu, deduplikasi biasanya dilakukan berdasarkan kolom yang benar-benar merepresentasikan identitas unik suatu data.<br><br><strong>2. Apa dampak dedup pada perhitungan total penjualan?</strong><br><br><strong>Jawaban:</strong> Proses dedup dapat memengaruhi hasil perhitungan total penjualan karena data yang terduplikasi dapat menyebabkan nilai penjualan dihitung lebih dari satu kali. Dengan melakukan deduplikasi, data yang digunakan menjadi lebih akurat sehingga perhitungan total penjualan mencerminkan transaksi yang sebenarnya. Namun, jika proses deduplikasi dilakukan secara tidak tepat, terdapat risiko data transaksi yang valid justru terhapus sehingga total penjualan menjadi lebih rendah dari nilai sebenarnya.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>left = pd.DataFrame({
+    "id": [1, 2],
+    "city": ["Jakarta", "Bandung"]
+})
+
+right = pd.DataFrame({
+    "id": [1, 2],
+    "city": ["JKT", "Bandung"]
+})
+
+m = left.merge(right, on="id", suffixes=("_A", "_B"))
+
+def normalize_city(x):
+    x = str(x).lower().strip()
+    if x in ["jkt", "jakarta"]:
+        return "Jakarta"
+    return x.title()
+
+m["city_A_norm"] = m["city_A"].map(normalize_city)
+m["city_B_norm"] = m["city_B"].map(normalize_city)
+
+# aturan: prefer A jika tidak kosong, else B
+m["city_final"] = m["city_A_norm"].where(
+    m["city_A_norm"].notna(),
+    m["city_B_norm"]
+)
+
+m</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-f9c5a176-6093-4973-9a00-d6ab36c3cbb8" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>city_A</th>
+      <th>city_B</th>
+      <th>city_A_norm</th>
+      <th>city_B_norm</th>
+      <th>city_final</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>Jakarta</td>
+      <td>JKT</td>
+      <td>Jakarta</td>
+      <td>Jakarta</td>
+      <td>Jakarta</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>Bandung</td>
+      <td>Bandung</td>
+      <td>Bandung</td>
+      <td>Bandung</td>
+      <td>Bandung</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-f9c5a176-6093-4973-9a00-d6ab36c3cbb8')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-f9c5a176-6093-4973-9a00-d6ab36c3cbb8 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-f9c5a176-6093-4973-9a00-d6ab36c3cbb8');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_b79f55ec-0019-40d1-9dd0-cc53184bac39">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('m')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_b79f55ec-0019-40d1-9dd0-cc53184bac39 button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('m');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.3.4</strong></h1><br><br><strong>1. Kapan recency lebih tepat daripada prioritas sumber?</strong><br><br><strong>Jawaban:</strong> Pendekatan recency lebih tepat digunakan ketika nilai data dapat berubah seiring waktu dan data terbaru dianggap lebih mencerminkan kondisi yang sebenarnya. Dalam situasi seperti ini, informasi yang paling baru biasanya lebih relevan dibandingkan data lama, meskipun berasal dari sumber yang berbeda. Contohnya pada data alamat pelanggan atau status transaksi, perubahan terbaru lebih penting untuk digunakan dalam analisis dibandingkan data lama.<br><br><strong>2. Bagaimana mendeteksi konflik nilai secara otomatis pada dataset besar?</strong><br><br><strong>Jawaban:</strong> Pada dataset yang besar, konflik nilai dapat dideteksi secara otomatis dengan membandingkan nilai dari beberapa sumber data berdasarkan key yang sama, seperti id atau kode unik lainnya. Proses ini dapat dilakukan menggunakan teknik seperti join atau merge antar dataset, kemudian memeriksa apakah terdapat perbedaan nilai pada kolom yang seharusnya sama. Jika ditemukan perbedaan nilai untuk entitas yang sama, maka data tersebut dapat ditandai sebagai konflik dan selanjutnya dapat diselesaikan menggunakan aturan tertentu seperti prioritas sumber, nilai terbaru, atau metode lainnya.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># 3.4 Data Reduction
+# 3.4.1 Overview of Data Reduction Strategies
+
+# Konsep
+# Data reduction bertujuan mengurangi ukuran data tanpa kehilangan informasi penting:
+# • Dimensionality reduction: PCA
+# • Feature selection: memilih sebagian fitur asli
+# • Numerosity reduction: representasi ringkas (model/prototipe cluster)
+# • Sampling
+# • Aggregation (data cube)</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Pertanyaan 3.4.1</strong><br><br><strong>1. Bedakan feature selection vs feature extraction!</strong><br><br><strong>Jawaban:</strong> Feature selection adalah proses memilih beberapa fitur asli dari dataset yang dianggap paling relevan, tanpa mengubah bentuk fitur tersebut. Jadi fitur yang digunakan tetap fitur asli, hanya jumlahnya dikurangi. Sedangkan feature extraction adalah proses membuat fitur baru dari kombinasi atau transformasi fitur asli. Contohnya seperti PCA yang mengubah banyak fitur menjadi beberapa fitur baru yang mewakili informasi utama dari data.<br><br><strong>2. Kapan sampling berbahaya?</strong><br><br><strong>Jawaban:</strong> Sampling bisa berbahaya ketika sampel yang diambil tidak mewakili keseluruhan data (tidak representatif). Hal ini bisa menyebabkan bias pada analisis atau model. Misalnya jika sebagian kelompok data tidak ikut terambil dalam sampel, maka hasil analisis bisa menjadi tidak akurat dan tidak mencerminkan kondisi sebenarnya.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>X = pd.DataFrame({
+    "f1": [1, 2, 3, 4, 5],
+    "f2": [2, 4, 6, 8, 10],
+    "f3": [5, 4, 3, 2, 1]
+})
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X_scaled)
+
+pca.explained_variance_ratio_, X_pca</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>(array([1.00000000e+00, 1.31476818e-32]),
+ array([[-2.44948974e+00,  3.43990023e-16],
+        [-1.22474487e+00, -1.14663341e-16],
+        [ 0.00000000e+00, -0.00000000e+00],
+        [ 1.22474487e+00,  1.14663341e-16],
+        [ 2.44948974e+00,  2.29326682e-16]]))</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Pertanyaan 3.4.3</strong><br><br><strong>1. Mengapa standarisasi penting sebelum PCA?</strong><br><br><strong>Jawaban:</strong> Menurut saya, standarisasi penting sebelum PCA karena setiap fitur bisa memiliki skala yang berbeda. Jika tidak distandarisasi, fitur dengan nilai yang lebih besar akan lebih mendominasi dalam perhitungan PCA. Dengan standarisasi, semua fitur berada pada skala yang sama sehingga PCA dapat menangkap pola variansi data secara lebih adil dan akurat.<br><br><strong>2. Jika komponen-1 menjelaskan 95% variansi, apa keputusanmu dan alasannya?</strong><br><br><strong>Jawaban:</strong> Jika komponen pertama sudah menjelaskan 95% variansi data, maka saya akan mempertimbangkan untuk menggunakan hanya komponen tersebut saja. Alasannya karena sebagian besar informasi dalam dataset sudah terwakili oleh satu komponen, sehingga dimensi data bisa dikurangi tanpa kehilangan banyak informasi. Hal ini juga membuat model menjadi lebih sederhana dan efisien.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df_fs = pd.DataFrame(
+    np.random.randn(200, 5),
+    columns=list("ABCDE")
+)
+
+df_fs["E"] = df_fs["A"] * 0.95 + np.random.randn(200) * 0.01
+corr = df_fs.corr().abs()
+
+upper = corr.where(
+    np.triu(np.ones(corr.shape), k=1).astype(bool)
+)
+
+to_drop = [c for c in upper.columns if any(upper[c] &gt; 0.9)]
+to_drop</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>['E']</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Pertanyaan 3.4.4</strong><br><br><strong>1. Apa risiko membuang fitur hanya dari korelasi?</strong><br><br><strong>Jawaban:</strong> Menurut saya, risiko membuang fitur hanya berdasarkan korelasi adalah kita bisa kehilangan informasi penting yang sebenarnya masih berguna untuk analisis atau model. Korelasi tinggi tidak selalu berarti fitur tersebut tidak diperlukan, karena bisa saja fitur tersebut memiliki makna atau pengaruh yang berbeda dalam konteks tertentu.<br><br><strong>2. Apa keuntungan feature selection bagi interpretabilitas?</strong><br><br><strong>Jawaban:</strong> Keuntungan feature selection adalah model menjadi lebih sederhana dan lebih mudah dipahami. Dengan jumlah fitur yang lebih sedikit, kita dapat lebih mudah melihat fitur mana yang paling berpengaruh terhadap hasil analisis atau prediksi. Hal ini membuat interpretasi model menjadi lebih jelas.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>s = pd.Series([1,2,2,3,3,3,10,11,12,12])
+bins = pd.cut(s, bins=3)
+bins.value_counts().sort_index()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>(0.989, 4.667]</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>(4.667, 8.333]</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>(8.333, 12.0]</th>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> int64</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from sklearn.linear_model import LinearRegression
+
+# Data
+X = np.array([[1],[2],[3],[4],[5]])
+y = np.array([2.1, 4.0, 6.1, 8.2, 10.1])
+
+# Model regresi linear
+reg = LinearRegression().fit(X, y)
+
+# Menampilkan koefisien dan intercept
+print("Koefisien:", reg.coef_[0])
+print("Intercept:", reg.intercept_)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Koefisien: 2.02
+Intercept: 0.03999999999999915
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Pertanyaan 3.4.5</strong><br><br><strong>1. Apa konsekuensi jika hubungan data non-linear?</strong><br><br><strong>Jawaban:</strong> Jika hubungan antar data sebenarnya bersifat non-linear, maka penggunaan model linear seperti regresi linear tidak akan mampu menggambarkan pola hubungan tersebut dengan baik. Hal ini terjadi karena model linear mengasumsikan bahwa hubungan antara variabel independen dan variabel dependen berbentuk garis lurus. Akibatnya, ketika data memiliki pola yang melengkung atau lebih kompleks, model akan menghasilkan prediksi yang kurang akurat dan nilai error menjadi lebih besar. Dari sudut pandang saya sebagai mahasiswa yang sedang mempelajari analisis data, kondisi ini menunjukkan bahwa pemilihan model sangat penting. Jika pola data tidak linear, maka perlu dipertimbangkan penggunaan metode lain seperti transformasi data atau model yang mampu menangkap hubungan non-linear.<br><br><strong>2. Kapan parametric reduction lebih cocok daripada sampling?</strong><br><br><strong>Jawaban:</strong> Menurut pemahaman saya, parametric reduction lebih cocok digunakan ketika data memiliki pola atau hubungan tertentu yang dapat direpresentasikan melalui model matematis. Dengan menggunakan metode ini, dataset yang besar dapat diringkas menjadi beberapa parameter penting tanpa harus menyimpan seluruh data asli. Hal ini membuat proses analisis menjadi lebih efisien namun tetap mempertahankan informasi utama dari data. Dibandingkan dengan sampling, pendekatan parametric reduction lebih tepat digunakan ketika tujuan analisis adalah memahami pola hubungan dalam data secara keseluruhan. Sementara itu, sampling biasanya digunakan ketika kita hanya ingin mengambil sebagian data yang dianggap mewakili populasi dari dataset yang sangat besar.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>s = pd.Series([1,2,2,3,3,3,10,11,12,12])
+bins = pd.cut(s, bins=3)
+bins.value_counts().sort_index()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>(0.989, 4.667]</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>(4.667, 8.333]</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>(8.333, 12.0]</th>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> int64</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Pertanyaan 3.4.6</strong><br><br><strong>1. Apa beda equal-width vs equal-frequency?</strong><br><br><strong>Jawaban:</strong> Berdasarkan pemahaman saya sebagai mahasiswa, perbedaan utama antara equal-width dan equal-frequency terletak pada cara pembagian interval data. Metode equal-width membagi rentang nilai data menjadi beberapa interval dengan lebar yang sama. Artinya, setiap bin memiliki ukuran rentang yang sama, tetapi jumlah data di dalam setiap bin bisa berbeda-beda. Sebaliknya, metode equal-frequency membagi data sehingga setiap bin memiliki jumlah data yang relatif sama, meskipun lebar interval nilainya bisa berbeda. Dengan kata lain, equal-width fokus pada keseragaman ukuran interval, sedangkan equal-frequency fokus pada keseragaman jumlah data dalam setiap kelompok.<br><br><strong>2. Apa dampak jumlah bin terhadap informasi yang terlihat?</strong><br><br><strong>Jawaban:</strong> Menurut pemahaman saya, jumlah bin sangat memengaruhi bagaimana pola data terlihat dalam histogram. Jika jumlah bin terlalu sedikit, maka data akan terlihat terlalu sederhana sehingga beberapa informasi atau variasi penting dalam data bisa tersembunyi. Sebaliknya, jika jumlah bin terlalu banyak, histogram bisa menjadi terlalu detail dan sulit untuk diinterpretasikan karena setiap bin hanya berisi sedikit data. Oleh karena itu, pemilihan jumlah bin yang tepat menjadi penting agar distribusi data dapat terlihat dengan jelas tanpa kehilangan informasi penting maupun menimbulkan kompleksitas yang berlebihan.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>X = np.vstack([
+    np.random.randn(100, 2) + np.array([0, 0]),
+    np.random.randn(100, 2) + np.array([5, 5])
+])
+
+kmeans = KMeans(n_clusters=2, random_state=0, n_init="auto")
+kmeans.fit(X)
+kmeans.cluster_centers_</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>array([[4.97334375, 5.15639747],
+       [0.05750279, 0.06419821]])</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Pertanyaan 3.4.7</strong><br><br><strong>1. Apa akibat memilih k terlalu besar/kecil?</strong><br><br><strong>Jawaban:</strong> Berdasarkan pemahaman saya sebagai mahasiswa, pemilihan nilai k pada algoritma K-Means sangat berpengaruh terhadap hasil pengelompokan data. Jika nilai k terlalu kecil, maka beberapa kelompok data yang sebenarnya berbeda dapat tergabung menjadi satu cluster, sehingga informasi penting mengenai perbedaan antar kelompok menjadi hilang. Sebaliknya, jika nilai k terlalu besar, maka satu kelompok data yang seharusnya berada dalam satu cluster bisa terpecah menjadi beberapa cluster kecil. Hal ini dapat menyebabkan hasil clustering menjadi terlalu kompleks dan sulit diinterpretasikan. Oleh karena itu, pemilihan nilai k yang tepat sangat penting agar cluster yang terbentuk benar-benar merepresentasikan pola alami dalam data.<br><br><strong>2. Kapan centroid tidak representatif untuk data?</strong><br><br><strong>Jawaban:</strong> Menurut pemahaman saya, centroid dapat menjadi tidak representatif ketika distribusi data dalam suatu cluster tidak simetris atau memiliki bentuk yang tidak beraturan. Misalnya, jika data memiliki banyak outlier, centroid dapat tertarik ke arah nilai ekstrem sehingga tidak lagi mencerminkan pusat sebenarnya dari mayoritas data. Selain itu, centroid juga kurang representatif ketika bentuk cluster tidak berbentuk bulat atau memiliki kepadatan yang berbeda-beda. Dalam kondisi seperti ini, penggunaan metode clustering lain yang lebih fleksibel mungkin diperlukan agar representasi cluster menjadi lebih akurat.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df_s = pd.DataFrame({
+ "label": ["A"]*90 + ["B"]*10,
+ "x": np.random.randn(100)
+})
+
+train, test = train_test_split(
+ df_s,
+ test_size=0.2,
+ random_state=0,
+ stratify=df_s["label"]
+)
+
+train["label"].value_counts(normalize=True),
+test["label"].value_counts(normalize=True)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>proportion</th>
+    </tr>
+    <tr>
+      <th>label</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A</th>
+      <td>0.9</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>0.1</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> float64</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Pertanyaan 3.4.8</strong><br><br><strong>1. Kenapa stratify penting pada data tidak seimbang?</strong><br><br><strong>Jawaban:</strong> Menurut pemahaman, penggunaan stratify menjadi penting ketika dataset memiliki distribusi kelas yang tidak seimbang. Dengan menggunakan stratify, proses pembagian data menjadi data latih (train) dan data uji (test) akan mempertahankan proporsi kelas yang sama seperti pada dataset asli. Hal ini penting agar kedua subset data tetap merepresentasikan kondisi distribusi data sebenarnya. Jika stratify tidak digunakan pada data yang tidak seimbang, ada kemungkinan salah satu subset memiliki proporsi kelas yang sangat berbeda atau bahkan kehilangan salah satu kelas. Kondisi tersebut dapat menyebabkan model yang dilatih menjadi kurang akurat dan evaluasi performa model menjadi tidak representatif terhadap data sebenarnya.<br><br><strong>2. Kapan kamu memilih sampling dibanding PCA?</strong><br><br><strong>Jawaban:</strong> Berdasarkan pemahaman saya, metode sampling lebih tepat digunakan ketika tujuan utama adalah mengurangi jumlah data atau menangani ketidakseimbangan kelas dalam dataset. Dengan melakukan sampling, kita dapat mengambil sebagian data yang dianggap mewakili keseluruhan dataset sehingga proses pelatihan model menjadi lebih efisien. Sementara itu, PCA (Principal Component Analysis) lebih digunakan untuk mengurangi dimensi fitur dengan cara mentransformasikan fitur asli menjadi sejumlah komponen utama yang tetap mempertahankan sebagian besar variasi data. Oleh karena itu, saya akan memilih sampling ketika permasalahan utama terletak pada ukuran dataset yang terlalu besar atau distribusi kelas yang tidak seimbang, sedangkan PCA lebih cocok digunakan ketika jumlah fitur sangat banyak dan perlu direduksi agar analisis menjadi lebih sederhana.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df_cube = pd.DataFrame({
+ "city": ["Jakarta","Jakarta","Bandung","Bandung"],
+ "month": ["2026-01","2026-01","2026-01","2026-02"],
+ "sales": [10, 20, 7, 9]
+})
+
+cube = df_cube.groupby(["city","month"], as_index=False)["sales"].sum()
+cube</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-fa13ba4a-2e55-447d-9225-e33e887638c6" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>city</th>
+      <th>month</th>
+      <th>sales</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Bandung</td>
+      <td>2026-01</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Bandung</td>
+      <td>2026-02</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Jakarta</td>
+      <td>2026-01</td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-fa13ba4a-2e55-447d-9225-e33e887638c6')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-fa13ba4a-2e55-447d-9225-e33e887638c6 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-fa13ba4a-2e55-447d-9225-e33e887638c6');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_4a5a3d17-3483-4a88-a7bd-57de5f3a953c">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('cube')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_4a5a3d17-3483-4a88-a7bd-57de5f3a953c button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('cube');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Pertanyaan 3.4.9</strong><br><br><strong>1. Informasi apa yang hilang setelah agregasi?</strong><br><br><strong>Jawaban:</strong> Menurut pemahaman saya, setelah dilakukan proses agregasi, beberapa informasi detail dari data asli akan hilang. Hal ini terjadi karena agregasi menggabungkan beberapa data menjadi satu nilai ringkasan, misalnya dengan menggunakan operasi seperti penjumlahan, rata-rata, atau jumlah data. Akibatnya, informasi pada tingkat individu atau transaksi tidak lagi terlihat. Sebagai contoh, jika data penjualan dijumlahkan berdasarkan kota dan bulan, maka detail mengenai setiap transaksi penjualan tidak dapat lagi diketahui. Dengan demikian, agregasi dapat menyebabkan hilangnya variasi atau perbedaan kecil yang sebenarnya terdapat pada data asli.<br><br><strong>2. Kapan agregasi justru membuat analisis lebih baik?</strong><br><br><strong>Jawaban:</strong> Berdasarkan pemahaman saya, agregasi dapat membuat analisis menjadi lebih baik ketika tujuan analisis adalah melihat pola atau tren secara umum. Dengan melakukan agregasi, data yang awalnya sangat detail dan kompleks dapat diringkas menjadi informasi yang lebih mudah dipahami. Misalnya, dalam analisis penjualan, agregasi berdasarkan kota atau periode waktu dapat membantu melihat tren penjualan secara keseluruhan tanpa harus memeriksa setiap transaksi secara individu. Selain itu, agregasi juga membantu mengurangi kompleksitas data sehingga proses analisis menjadi lebih efisien dan hasilnya lebih mudah diinterpretasikan.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df_t = pd.DataFrame({"income": ["5_000_000", "6000000", None]})
+
+df_t["income"] = df_t["income"].astype("string").str.replace("_","", regex=False)
+df_t["income"] = pd.to_numeric(df_t["income"], errors="coerce")
+
+df_t</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-c99e7fa6-23d0-4e54-b29a-4d2f2343c882" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>income</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>5000000</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>6000000</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>&lt;NA&gt;</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-c99e7fa6-23d0-4e54-b29a-4d2f2343c882')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-c99e7fa6-23d0-4e54-b29a-4d2f2343c882 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-c99e7fa6-23d0-4e54-b29a-4d2f2343c882');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_24433a60-088a-4a1b-9434-3d246776fa2c">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('df_t')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_24433a60-088a-4a1b-9434-3d246776fa2c button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('df_t');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#<strong>Pertanyaan 3.5.1</strong><br><br><strong>1. Mengapa errors="coerce" berguna?</strong><br><br><strong>Jawaban:</strong> Parameter errors="coerce" pada fungsi pd.to_numeric() berguna untuk menangani data yang tidak dapat dikonversi menjadi tipe numerik. Ketika terdapat nilai yang tidak valid, seperti teks atau format angka yang tidak sesuai, parameter ini akan mengubah nilai tersebut menjadi NaN (Not a Number). Dengan demikian, proses konversi data tetap dapat berjalan tanpa menyebabkan error pada program. Selain itu, penggunaan errors="coerce" juga memudahkan proses pembersihan data karena nilai yang bermasalah dapat dengan mudah diidentifikasi dan ditangani pada tahap preprocessing selanjutnya, misalnya dengan menghapus atau mengganti nilai NaN.<br><br>2. Kapan transformasi log dibutuhkan?<br><br><strong>Jawaban:</strong> Transformasi log biasanya dibutuhkan ketika data memiliki distribusi yang sangat tidak seimbang atau skewed, terutama ketika terdapat perbedaan nilai yang sangat besar antara data yang kecil dan yang sangat besar. Dengan menggunakan transformasi logaritma, rentang nilai data dapat diperkecil sehingga distribusi data menjadi lebih mendekati normal. Selain itu, transformasi log juga sering digunakan ketika hubungan antar variabel bersifat eksponensial atau berkembang secara sangat cepat. Dalam kondisi tersebut, transformasi log dapat membantu membuat pola hubungan data menjadi lebih mudah dianalisis dan meningkatkan performa beberapa model statistik atau machine learning.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>X = pd.DataFrame({
+    "a": [1, 2, 3],
+    "b": [100, 200, 300]
+})
+
+mm = MinMaxScaler().fit_transform(X)
+ss = StandardScaler().fit_transform(X)
+
+mm, ss</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>(array([[0. , 0. ],
+        [0.5, 0.5],
+        [1. , 1. ]]),
+ array([[-1.22474487, -1.22474487],
+        [ 0.        ,  0.        ],
+        [ 1.22474487,  1.22474487]]))</pre></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.5.2</strong></h1><br><br><strong>1. Algoritma apa yang paling sensitif terhadap skala?</strong><br><br><strong>Jawaban:</strong> Algoritma yang paling sensitif terhadap skala data adalah algoritma yang berbasis perhitungan jarak (distance-based). Contohnya adalah K-Nearest Neighbors (KNN), K-Means Clustering, dan Support Vector Machine (SVM). Algoritma tersebut menghitung jarak antar data menggunakan metode seperti Euclidean distance. Jika suatu fitur memiliki skala yang jauh lebih besar dibandingkan fitur lainnya, maka fitur tersebut akan lebih mendominasi perhitungan jarak. Akibatnya, model dapat menghasilkan hasil yang kurang akurat karena tidak semua fitur memiliki pengaruh yang seimbang. Oleh karena itu, proses normalisasi atau standarisasi data sangat penting dilakukan sebelum menggunakan algoritma tersebut.<br><br>2. Kapan MinMax lebih cocok daripada StandardScaler?<br><br><strong>Jawaban:</strong> MinMaxScaler lebih cocok digunakan ketika kita ingin mengubah rentang nilai data ke dalam batas tertentu, biasanya antara 0 sampai 1. Metode ini sering digunakan ketika algoritma yang dipakai sensitif terhadap batas nilai tertentu, seperti pada neural network atau algoritma yang menggunakan fungsi aktivasi tertentu. Selain itu, MinMaxScaler juga cocok digunakan ketika distribusi data tidak terlalu memiliki banyak outlier. Hal ini karena metode MinMax sangat dipengaruhi oleh nilai minimum dan maksimum pada data. Jika terdapat banyak outlier, maka rentang skala data dapat menjadi kurang representatif. Dalam kondisi tersebut, metode StandardScaler biasanya lebih stabil untuk digunakan.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>x = pd.Series(np.random.randn(1000))
+qbins = pd.qcut(x, q=4, labels=["Q1","Q2","Q3","Q4"])
+qbins.value_counts()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Q1</th>
+      <td>250</td>
+    </tr>
+    <tr>
+      <th>Q2</th>
+      <td>250</td>
+    </tr>
+    <tr>
+      <th>Q3</th>
+      <td>250</td>
+    </tr>
+    <tr>
+      <th>Q4</th>
+      <td>250</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> int64</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.5.4</strong></h1><br><br><strong>1. Kelebihan qcut dibanding cut?</strong><br><br><strong>Jawaban:</strong> Kelebihan utama qcut dibandingkan cut adalah pada cara pembagian bin atau kelompok data. qcut membagi data berdasarkan jumlah data yang sama pada setiap bin (equal-frequency), sehingga setiap kelompok memiliki jumlah observasi yang relatif seimbang. Hal ini membuat distribusi data pada setiap kelompok menjadi lebih merata dan dapat membantu analisis yang membutuhkan pembagian data yang seimbang. Sebaliknya, cut membagi data berdasarkan rentang nilai yang sama (equal-width) tanpa mempertimbangkan jumlah data pada setiap kelompok. Akibatnya, dalam beberapa kasus bisa terjadi satu bin memiliki sangat banyak data sementara bin lainnya hanya sedikit. Oleh karena itu, qcut sering dianggap lebih representatif ketika tujuan analisis adalah melihat distribusi data berdasarkan proporsi jumlah data.<br><br><strong>2. Apa masalah jika banyak nilai sama saat qcut?</strong><br><br><strong>Jawaban:</strong> Menurut pemahaman saya, salah satu masalah yang dapat muncul ketika menggunakan qcut adalah ketika dataset memiliki banyak nilai yang sama (duplicate values). Karena qcut mencoba membagi data menjadi beberapa kelompok dengan jumlah observasi yang sama, keberadaan banyak nilai yang identik dapat menyebabkan batas antar bin menjadi sulit ditentukan. Hal ini dapat mengakibatkan munculnya error seperti “Bin edges must be unique” atau jumlah bin yang dihasilkan menjadi lebih sedikit dari yang diinginkan. Dalam kondisi tersebut, proses pembagian data menjadi kurang optimal karena beberapa nilai yang sama tidak dapat dipisahkan secara jelas ke dalam kelompok yang berbeda. Oleh karena itu, terkadang perlu dilakukan penyesuaian seperti mengurangi jumlah bin atau menggunakan parameter tambahan seperti duplicates="drop".</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>x = np.concatenate([np.random.randn(200)*0.5 + 0, np.random.randn(200)*0.5 +
+5])
+x = x.reshape(-1,1)
+
+kmeans = KMeans(n_clusters=2, random_state=0, n_init="auto").fit(x)
+labels = kmeans.labels_
+pd.Series(labels).value_counts()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>200</td>
+    </tr>
+    <tr>
+      <th>0</th>
+      <td>200</td>
+    </tr>
+  </tbody>
+</table>
+</div><br><label><b>dtype:</b> int64</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.5.5</strong></h1><br><br><strong>1. Kenapa tree-based discretization cocok untuk supervised learning?</strong><br><br><strong>Jawaban:</strong> Menurut pemahaman saya sebagai mahasiswa, tree-based discretization sangat cocok digunakan pada supervised learning karena proses pembagian data ke dalam beberapa interval dilakukan dengan mempertimbangkan variabel target (label). Metode ini biasanya menggunakan prinsip yang sama seperti pada algoritma pohon keputusan (decision tree), yaitu mencari titik pemisah yang mampu membedakan kelas data secara optimal. Dengan demikian, setiap interval yang terbentuk memiliki kemampuan yang lebih baik dalam memisahkan pola antar kelas. Hal ini membuat fitur yang telah didiskretisasi menjadi lebih informatif bagi model pembelajaran mesin, sehingga dapat meningkatkan performa model dalam melakukan prediksi atau klasifikasi.<br><br><strong>2. Jelaskan risiko data leakage pada discretization.</strong><br><br><strong>Jawaban:</strong> Data leakage pada proses discretization dapat terjadi ketika proses pembentukan interval atau batas bin dilakukan menggunakan seluruh dataset, termasuk data yang seharusnya digunakan sebagai data uji (test set). Jika informasi dari data uji ikut digunakan dalam menentukan batas discretization, maka model secara tidak langsung telah memperoleh informasi tentang data yang seharusnya belum diketahui saat proses pelatihan. Hal ini dapat menyebabkan hasil evaluasi model menjadi terlalu optimis atau tidak realistis. Oleh karena itu, dalam praktik yang benar, proses discretization sebaiknya dilakukan hanya pada data training, kemudian hasil interval tersebut baru diterapkan pada data testing agar evaluasi model tetap valid dan tidak bias.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>df_h = pd.DataFrame({"kecamatan": ["Kebayoran Baru", "Cilandak", "Coblong"]})
+
+map_kota = {
+ "Kebayoran Baru": "Jakarta Selatan",
+ "Cilandak": "Jakarta Selatan",
+ "Coblong": "Bandung"
+}
+map_prov = {
+ "Jakarta Selatan": "DKI Jakarta",
+ "Bandung": "Jawa Barat"
+}
+
+df_h["kota"] = df_h["kecamatan"].map(map_kota)
+df_h["provinsi"] = df_h["kota"].map(map_prov)
+df_h</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html">
+  <div id="df-04487bd9-d46a-4a2b-9b43-9d72648d8e31" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>kecamatan</th>
+      <th>kota</th>
+      <th>provinsi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Kebayoran Baru</td>
+      <td>Jakarta Selatan</td>
+      <td>DKI Jakarta</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Cilandak</td>
+      <td>Jakarta Selatan</td>
+      <td>DKI Jakarta</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Coblong</td>
+      <td>Bandung</td>
+      <td>Jawa Barat</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-04487bd9-d46a-4a2b-9b43-9d72648d8e31')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-04487bd9-d46a-4a2b-9b43-9d72648d8e31 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-04487bd9-d46a-4a2b-9b43-9d72648d8e31');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+  <div id="id_b407ce33-8a52-4d17-879e-c93744211ca4">
+    <style>
+      .colab-df-generate {
+        background-color: #E8F0FE;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: none;
+        fill: #1967D2;
+        height: 32px;
+        padding: 0 0 0 0;
+        width: 32px;
+      }
+
+      .colab-df-generate:hover {
+        background-color: #E2EBFA;
+        box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+        fill: #174EA6;
+      }
+
+      [theme=dark] .colab-df-generate {
+        background-color: #3B4455;
+        fill: #D2E3FC;
+      }
+
+      [theme=dark] .colab-df-generate:hover {
+        background-color: #434B5C;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+        fill: #FFFFFF;
+      }
+    </style>
+    <button class="colab-df-generate" onclick="generateWithVariable('df_h')"
+            title="Generate code using this dataframe."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px"viewBox="0 0 24 24"
+       width="24px">
+    <path d="M7,19H8.4L18.45,9,17,7.55,7,17.6ZM5,21V16.75L18.45,3.32a2,2,0,0,1,2.83,0l1.4,1.43a1.91,1.91,0,0,1,.58,1.4,1.91,1.91,0,0,1-.58,1.4L9.25,21ZM18.45,9,17,7.55Zm-12,3A5.31,5.31,0,0,0,4.9,8.1,5.31,5.31,0,0,0,1,6.5,5.31,5.31,0,0,0,4.9,4.9,5.31,5.31,0,0,0,6.5,1,5.31,5.31,0,0,0,8.1,4.9,5.31,5.31,0,0,0,12,6.5,5.46,5.46,0,0,0,6.5,12Z"/>
+  </svg>
+    </button>
+    <script>
+      (() => {
+      const buttonEl =
+        document.querySelector('#id_b407ce33-8a52-4d17-879e-c93744211ca4 button.colab-df-generate');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      buttonEl.onclick = () => {
+        google.colab.notebook.generateWithVariable('df_h');
+      }
+      })();
+    </script>
+  </div>
+
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1><strong>Pertanyaan 3.5.6</strong></h1><br><br><strong>1. Apa tantangan hierarchy untuk kategori yang dinamis?</strong><br><br><strong>Jawaban:</strong> Salah satu tantangan utama dalam penggunaan hierarchy pada kategori yang dinamis adalah sering terjadinya perubahan struktur kategori. Pada sistem yang datanya terus berkembang, kategori baru dapat muncul, kategori lama dapat dihapus, atau posisi kategori dapat berubah dalam struktur hierarki. Hal ini dapat menyebabkan ketidakkonsistenan dalam pengelompokan data serta menyulitkan proses pengolahan dan analisis data. Selain itu, perubahan hierarki juga dapat memengaruhi integritas data historis karena data lama mungkin mengikuti struktur kategori yang berbeda dengan struktur yang baru. Oleh karena itu, pengelolaan hierarki pada kategori yang dinamis memerlukan mekanisme pembaruan struktur yang baik agar sistem tetap konsisten dan mudah dianalisis.<br><br><strong>2. Buat 1 contoh hierarchy untuk produk e-commerce (3 level).</strong><br><br><strong>Jawaban:</strong> Sebagai contoh sederhana, hierarki kategori produk pada sebuah platform e-commerce dapat disusun dalam tiga level sebagai berikut:<br><br>- Level 1 (Kategori utama): Elektronik<br><br>- Level 2 (Subkategori): Smartphone<br><br>- Level 3 (Jenis produk): Smartphone Android<br><br>Hierarki ini menunjukkan bahwa produk berada dalam kategori besar Elektronik, kemudian dipersempit menjadi Smartphone, dan pada level yang lebih spesifik menjadi Smartphone Android. Struktur seperti ini membantu dalam mengorganisasi produk secara sistematis sehingga memudahkan pengguna dalam melakukan pencarian dan juga membantu proses analisis data penjualan berdasarkan kategori produk.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre></pre></div>
+            </div>
+        </div>
+    </div>
+    <footer class="export-footer">
+        Exported with <a href="https://www.runcell.dev/tool/ipynb-to-html">runcell</a> — convert notebooks to HTML or PDF anytime at runcell.dev.
+    </footer>
+</body>
+</html>
